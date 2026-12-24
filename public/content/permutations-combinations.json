@@ -1,0 +1,234 @@
+{
+  "id": "permutations-combinations",
+  "title": "Permutations & combinations",
+  "eyebrow": "COUNTING & PROBABILITY",
+  "description": "Learn how to count possibilities without listing them all. Start with everyday choices, then work up to clever contest-style problems.",
+  "level": "Beginner → Challenge",
+  "duration": "13:08",
+  "durationSeconds": 788,
+  "video": "media/permutations-combinations.mp4",
+  "poster": "media/permutations-poster.png",
+  "objectives": [
+    "Multiply choices across steps.",
+    "Decide when order matters.",
+    "Use factorials and combination shortcuts.",
+    "Solve repetition and together/apart problems."
+  ],
+  "chapters": [
+    {
+      "time": 0,
+      "title": "Welcome: the big question"
+    },
+    {
+      "time": 20,
+      "title": "The multiplication principle"
+    },
+    {
+      "time": 52,
+      "title": "Permutations: arrange three tiles"
+    },
+    {
+      "time": 84,
+      "title": "Factorials"
+    },
+    {
+      "time": 113,
+      "title": "Arrange only some items"
+    },
+    {
+      "time": 144,
+      "title": "Combinations: choosing groups"
+    },
+    {
+      "time": 176,
+      "title": "Remove duplicate teams"
+    },
+    {
+      "time": 205,
+      "title": "Choose three & learn shortcuts"
+    },
+    {
+      "time": 240,
+      "title": "Repetition allowed or not"
+    },
+    {
+      "time": 272,
+      "title": "Identical objects"
+    },
+    {
+      "time": 304,
+      "title": "Keep two items together"
+    },
+    {
+      "time": 337,
+      "title": "What if they must be apart?"
+    },
+    {
+      "time": 355,
+      "title": "Counting detective toolkit"
+    },
+    {
+      "time": 379,
+      "title": "Practice challenge"
+    },
+    {
+      "time": 776,
+      "title": "Review & closing"
+    }
+  ],
+  "keyIdeas": [
+    {
+      "title": "Counting principle",
+      "text": "When choices happen in independent steps, multiply the number of choices in each step.",
+      "example": "2 shirts × 3 pants = 6 outfits"
+    },
+    {
+      "title": "Permutation",
+      "text": "An arrangement. Changing the order makes a different result.",
+      "example": "ABC and BAC are different."
+    },
+    {
+      "title": "Combination",
+      "text": "A selection. Changing the order does not make a new group.",
+      "example": "AB and BA are the same team."
+    },
+    {
+      "title": "Factorial",
+      "text": "Multiply a positive whole number by every smaller positive whole number.",
+      "example": "4! = 4 × 3 × 2 × 1 = 24"
+    }
+  ],
+  "questions": [
+    {
+      "level": "Warm-up",
+      "prompt": "You have 3 shirts and 4 pairs of pants. How many outfits can you make?",
+      "options": [
+        "7",
+        "12",
+        "24",
+        "64"
+      ],
+      "answer": 1,
+      "explanation": "Each shirt can go with all 4 pairs of pants. Multiply the choices: 3 × 4 = 12.",
+      "formula": "3 × 4 = 12"
+    },
+    {
+      "level": "Warm-up",
+      "prompt": "How many ways can you arrange 4 different books on a shelf?",
+      "options": [
+        "4",
+        "8",
+        "16",
+        "24"
+      ],
+      "answer": 3,
+      "explanation": "There are 4 choices for the first position, then 3, 2 and 1. Order matters, so use 4 factorial.",
+      "formula": "4! = 24"
+    },
+    {
+      "level": "Warm-up",
+      "prompt": "Six runners race. How many ways can gold, silver and bronze be awarded?",
+      "options": [
+        "120",
+        "18",
+        "20",
+        "216"
+      ],
+      "answer": 0,
+      "explanation": "The places are different. Choose gold in 6 ways, silver in 5 ways and bronze in 4 ways.",
+      "formula": "6 × 5 × 4 = 120"
+    },
+    {
+      "level": "Level up",
+      "prompt": "A pizza shop offers 5 toppings. How many ways can you choose 2 different toppings?",
+      "options": [
+        "5",
+        "20",
+        "10",
+        "25"
+      ],
+      "answer": 2,
+      "explanation": "First count 5 × 4 ordered picks. Each pair appears twice because choosing A then B is the same as B then A. Divide by 2.",
+      "formula": "(5 × 4) ÷ 2! = 10"
+    },
+    {
+      "level": "Level up",
+      "prompt": "There are 6 students. How many different 3-person teams can you choose?",
+      "options": [
+        "18",
+        "20",
+        "60",
+        "120"
+      ],
+      "answer": 1,
+      "explanation": "Count 6 × 5 × 4 = 120 ordered picks. Each team of 3 can be ordered 3! = 6 ways, so divide by 6.",
+      "formula": "120 ÷ 6 = 20"
+    },
+    {
+      "level": "Level up",
+      "prompt": "Make a 2-digit code using 0, 1, 2, 3. Repeating digits is allowed. How many codes?",
+      "options": [
+        "12",
+        "8",
+        "16",
+        "4"
+      ],
+      "answer": 2,
+      "explanation": "Each of the two positions has 4 choices because digits can repeat. A code may start with 0.",
+      "formula": "4 × 4 = 16"
+    },
+    {
+      "level": "Level up",
+      "prompt": "Make a 3-digit code using 0, 1, 2, 3. No repeating digits. How many codes?",
+      "options": [
+        "24",
+        "64",
+        "12",
+        "4"
+      ],
+      "answer": 0,
+      "explanation": "Choices shrink after each digit is used: 4, then 3, then 2. A code may start with 0.",
+      "formula": "4 × 3 × 2 = 24"
+    },
+    {
+      "level": "Challenge",
+      "prompt": "How many unique arrangements can you make with the letters in LEVEL?",
+      "options": [
+        "120",
+        "60",
+        "20",
+        "30"
+      ],
+      "answer": 3,
+      "explanation": "There are 5 letters, but L appears twice and E appears twice. Divide 5! by 2! for each identical pair.",
+      "formula": "5! ÷ (2! × 2!) = 30"
+    },
+    {
+      "level": "Challenge",
+      "prompt": "Five friends line up. A and B must stand together. How many arrangements?",
+      "options": [
+        "24",
+        "48",
+        "120",
+        "12"
+      ],
+      "answer": 1,
+      "explanation": "Treat AB as one block. Arrange that block and three other friends in 4! ways. A and B can switch places inside the block in 2! ways.",
+      "formula": "4! × 2! = 48"
+    },
+    {
+      "level": "Challenge",
+      "prompt": "Five friends line up. A and B must NOT stand together. How many arrangements?",
+      "options": [
+        "72",
+        "48",
+        "120",
+        "60"
+      ],
+      "answer": 0,
+      "explanation": "Count all 5! = 120 arrangements, then remove the 48 where A and B stand together.",
+      "formula": "120 − 48 = 72"
+    }
+  ],
+  "captions": "media/permutations-combinations.vtt"
+}

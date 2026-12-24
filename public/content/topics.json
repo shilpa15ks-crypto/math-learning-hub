@@ -1,0 +1,12 @@
+[
+  {
+    "id": "permutations-combinations",
+    "title": "Permutations & combinations",
+    "description": "Discover how to count choices, arrange objects, and choose groups — from simple examples to competition-style puzzles.",
+    "category": "Counting & probability",
+    "grade": "Grades 5–8",
+    "duration": "13 min",
+    "lessonFile": "content/permutations-combinations.json",
+    "poster": "media/permutations-poster.png"
+  }
+]
