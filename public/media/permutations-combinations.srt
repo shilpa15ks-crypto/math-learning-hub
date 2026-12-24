@@ -1,0 +1,588 @@
+1
+00:00:00,500 --> 00:00:02,031
+Welcome, math detective!
+
+2
+00:00:02,031 --> 00:00:06,114
+Today we're learning to count possibilities without listing every
+
+3
+00:00:06,114 --> 00:00:07,220
+single one.
+
+4
+00:00:07,220 --> 00:00:11,729
+We'll start with outfits, then arrange letters, choose teams, and
+
+5
+00:00:11,729 --> 00:00:13,686
+crack a number code.
+
+6
+00:00:13,686 --> 00:00:18,619
+By the end you'll know the most important question: does order
+
+7
+00:00:18,619 --> 00:00:19,300
+matter?
+
+8
+00:00:20,500 --> 00:00:24,142
+Imagine two shirts and three pairs of pants.
+
+9
+00:00:24,142 --> 00:00:26,090
+Pick the red shirt.
+
+10
+00:00:26,090 --> 00:00:30,156
+It can go with any of the three pants.
+
+11
+00:00:30,156 --> 00:00:33,374
+The blue shirt also has three choices.
+
+12
+00:00:33,374 --> 00:00:38,286
+That's three plus three, or two times three, which is six.
+
+13
+00:00:38,286 --> 00:00:43,199
+When choices happen in steps, multiply the number of choices at
+
+14
+00:00:43,199 --> 00:00:44,300
+each step.
+
+15
+00:00:52,500 --> 00:00:56,515
+Here are three different letter tiles: A, B, and C.
+
+16
+00:00:56,515 --> 00:00:59,772
+How many ways can we line them up?
+
+17
+00:00:59,772 --> 00:01:03,029
+There are three choices for the first spot.
+
+18
+00:01:03,029 --> 00:01:08,180
+Once we use one tile, there are two choices for the second, and
+
+19
+00:01:08,180 --> 00:01:10,679
+only one left for the third.
+
+20
+00:01:10,679 --> 00:01:13,558
+Three times two times one equals six.
+
+21
+00:01:13,558 --> 00:01:15,300
+These arrangements are permutations.
+
+22
+00:01:24,500 --> 00:01:28,773
+What if we have four different friends in a line?
+
+23
+00:01:28,773 --> 00:01:33,852
+Four choices for the first spot, then three, then two, then one.
+
+24
+00:01:33,852 --> 00:01:36,512
+Multiply them and you get twenty-four.
+
+25
+00:01:36,512 --> 00:01:41,591
+Four factorial is a short way of writing four times three times
+
+26
+00:01:41,591 --> 00:01:43,043
+two times one.
+
+27
+00:01:43,043 --> 00:01:45,300
+The exclamation point means factorial.
+
+28
+00:01:53,500 --> 00:01:57,556
+Now suppose five runners compete for gold and silver.
+
+29
+00:01:57,556 --> 00:02:02,457
+Gold has five choices, but silver has just four because one
+
+30
+00:02:02,457 --> 00:02:04,822
+runner has already won gold.
+
+31
+00:02:04,822 --> 00:02:07,188
+Five times four is twenty.
+
+32
+00:02:07,188 --> 00:02:12,089
+We stopped after two places, because we only wanted two winners.
+
+33
+00:02:12,089 --> 00:02:15,300
+Switching gold and silver changes the result.
+
+34
+00:02:24,500 --> 00:02:28,645
+Imagine choosing two different ice cream flavors from vanilla,
+
+35
+00:02:28,645 --> 00:02:30,200
+strawberry, and chocolate.
+
+36
+00:02:30,200 --> 00:02:34,777
+Vanilla with strawberry is the same pair as strawberry with
+
+37
+00:02:34,777 --> 00:02:35,468
+vanilla.
+
+38
+00:02:35,468 --> 00:02:37,886
+The order does not matter.
+
+39
+00:02:37,886 --> 00:02:42,895
+So instead of six ordered pairs, there are just three different
+
+40
+00:02:42,895 --> 00:02:44,018
+flavor pairs.
+
+41
+00:02:44,018 --> 00:02:47,300
+This is a combination: choosing, not arranging.
+
+42
+00:02:56,500 --> 00:03:01,207
+Let's choose two friends from five to join a team.
+
+43
+00:03:01,207 --> 00:03:06,801
+If we count in order, we get five times four, or twenty.
+
+44
+00:03:06,801 --> 00:03:12,840
+But each team appears twice: Mia and Leo, and Leo and Mia, are
+
+45
+00:03:12,840 --> 00:03:14,439
+the same team.
+
+46
+00:03:14,439 --> 00:03:16,481
+Divide by two factorial.
+
+47
+00:03:16,481 --> 00:03:20,300
+Twenty divided by two is ten different teams.
+
+48
+00:03:25,500 --> 00:03:29,350
+Choosing three instead of two works the same way.
+
+49
+00:03:29,350 --> 00:03:33,199
+Five times four times three gives sixty ordered picks.
+
+50
+00:03:33,199 --> 00:03:37,049
+Each team of three can be arranged six ways.
+
+51
+00:03:37,049 --> 00:03:41,300
+Divide sixty by three factorial, and we get ten teams.
+
+52
+00:03:43,500 --> 00:03:46,213
+These are optional shortcuts for later.
+
+53
+00:03:46,213 --> 00:03:49,338
+N means the total number of items.
+
+54
+00:03:49,338 --> 00:03:52,051
+R means how many we pick.
+
+55
+00:03:52,051 --> 00:03:55,176
+The permutation formula counts arrangements, while the
+
+56
+00:03:55,176 --> 00:03:58,300
+combination formula divides away the repeated orders.
+
+57
+00:04:00,500 --> 00:04:05,666
+What about a three-digit code using one, two, and three, where
+
+58
+00:04:05,666 --> 00:04:08,159
+repeating a digit is allowed?
+
+59
+00:04:08,159 --> 00:04:11,098
+Every position still has three choices.
+
+60
+00:04:11,098 --> 00:04:15,373
+We multiply three times three times three, giving twenty-seven
+
+61
+00:04:15,373 --> 00:04:16,086
+codes.
+
+62
+00:04:16,086 --> 00:04:21,697
+But if repeats are not allowed, the choices shrink to three, then
+
+63
+00:04:21,697 --> 00:04:23,300
+two, then one.
+
+64
+00:04:32,500 --> 00:04:34,946
+Sometimes the objects themselves match.
+
+65
+00:04:34,946 --> 00:04:38,702
+Imagine rearranging the letters in M O M.
+
+66
+00:04:38,702 --> 00:04:43,769
+If the two M tiles were different, there would be six
+
+67
+00:04:43,769 --> 00:04:44,468
+arrangements.
+
+68
+00:04:44,468 --> 00:04:49,098
+But swapping the M tiles doesn't make a new word.
+
+69
+00:04:49,098 --> 00:04:51,980
+Each unique arrangement was counted twice.
+
+70
+00:04:51,980 --> 00:04:55,300
+Six divided by two factorial leaves three.
+
+71
+00:05:04,500 --> 00:05:10,259
+Here's a challenge: four friends line up, but A and B must stand
+
+72
+00:05:10,259 --> 00:05:10,937
+together.
+
+73
+00:05:10,937 --> 00:05:14,579
+Pretend A and B are one big block.
+
+74
+00:05:14,579 --> 00:05:19,915
+Now we have three things to arrange: the block, C, and D.
+
+75
+00:05:19,915 --> 00:05:21,863
+Three factorial is six.
+
+76
+00:05:21,863 --> 00:05:27,622
+Inside the block, A and B can swap, so six times two equals
+
+77
+00:05:27,622 --> 00:05:28,300
+twelve.
+
+78
+00:05:37,500 --> 00:05:41,389
+What if A and B must not stand together?
+
+79
+00:05:41,389 --> 00:05:44,063
+There are twenty-four lineups in all.
+
+80
+00:05:44,063 --> 00:05:47,547
+We just found twelve where they are together.
+
+81
+00:05:47,547 --> 00:05:50,221
+Subtract those twelve from the total.
+
+82
+00:05:50,221 --> 00:05:53,300
+That leaves twelve lineups where they're apart.
+
+83
+00:05:55,500 --> 00:05:59,769
+Before you solve a counting problem, ask: Am I arranging or
+
+84
+00:05:59,769 --> 00:06:00,358
+choosing?
+
+85
+00:06:00,358 --> 00:06:03,523
+Does swapping the order make a new result?
+
+86
+00:06:03,523 --> 00:06:05,584
+Can I reuse an item?
+
+87
+00:06:05,584 --> 00:06:07,277
+Are any items identical?
+
+88
+00:06:07,277 --> 00:06:09,338
+Is there a special rule?
+
+89
+00:06:09,338 --> 00:06:12,135
+These questions tell you how to count.
+
+90
+00:06:12,135 --> 00:06:15,300
+Now grab a pencil and try the challenge.
+
+91
+00:06:19,500 --> 00:06:20,880
+It's your turn!
+
+92
+00:06:20,880 --> 00:06:24,178
+There are ten problems, from warm-ups to challenging
+
+93
+00:06:24,178 --> 00:06:25,175
+contest-style puzzles.
+
+94
+00:06:25,175 --> 00:06:29,239
+You have twenty seconds for each before the solution appears.
+
+95
+00:06:29,239 --> 00:06:33,687
+Pause whenever you need more time, and try each question before
+
+96
+00:06:33,687 --> 00:06:34,300
+checking.
+
+97
+00:06:56,500 --> 00:07:02,038
+There are four pants choices for each of the three shirts.
+
+98
+00:07:02,038 --> 00:07:04,234
+Multiply three by four.
+
+99
+00:07:04,234 --> 00:07:06,908
+That gives twelve different outfits.
+
+100
+00:07:06,908 --> 00:07:08,149
+Great start!
+
+101
+00:07:08,149 --> 00:07:11,300
+This is the basic multiplication rule.
+
+102
+00:07:34,500 --> 00:07:37,972
+These books are different, and order matters.
+
+103
+00:07:37,972 --> 00:07:43,727
+Four choices for the first book, three for the second, two for
+
+104
+00:07:43,727 --> 00:07:47,199
+the third, and one for the last.
+
+105
+00:07:47,199 --> 00:07:49,300
+Four factorial equals twenty-four.
+
+106
+00:08:12,500 --> 00:08:17,342
+There are six choices for gold, five remaining choices for
+
+107
+00:08:17,342 --> 00:08:19,900
+silver, and four for bronze.
+
+108
+00:08:19,900 --> 00:08:22,915
+Multiply six times five times four.
+
+109
+00:08:22,915 --> 00:08:27,300
+The answer is one hundred twenty different medal orders.
+
+110
+00:08:50,500 --> 00:08:55,921
+Choose a topping in five ways, and a second in four ways.
+
+111
+00:08:55,921 --> 00:08:57,900
+That's twenty ordered pairs.
+
+112
+00:08:57,900 --> 00:09:02,460
+But each pair was counted twice, so divide by two.
+
+113
+00:09:02,460 --> 00:09:05,300
+There are ten different topping pairs.
+
+114
+00:09:28,500 --> 00:09:33,454
+Six times five times four gives one hundred twenty ordered picks.
+
+115
+00:09:33,454 --> 00:09:38,834
+Each group of three can be arranged in three factorial, or six
+
+116
+00:09:38,834 --> 00:09:39,517
+ways.
+
+117
+00:09:39,517 --> 00:09:42,336
+Divide one hundred twenty by six.
+
+118
+00:09:42,336 --> 00:09:44,300
+That's twenty unique teams.
+
+119
+00:10:06,500 --> 00:10:11,496
+Repeating is allowed, so each code position has four choices.
+
+120
+00:10:11,496 --> 00:10:14,136
+Four times four equals sixteen.
+
+121
+00:10:14,136 --> 00:10:17,718
+Remember, a code can start with zero.
+
+122
+00:10:17,718 --> 00:10:21,300
+Zero zero is a valid code here.
+
+123
+00:10:44,500 --> 00:10:47,515
+This time, no repeats are allowed.
+
+124
+00:10:47,515 --> 00:10:53,270
+We have four choices for the first digit, three for the second,
+
+125
+00:10:53,270 --> 00:10:55,828
+and two for the third.
+
+126
+00:10:55,828 --> 00:10:59,300
+Four times three times two equals twenty-four.
+
+127
+00:11:22,500 --> 00:11:24,335
+Level has five letters.
+
+128
+00:11:24,335 --> 00:11:27,368
+L appears twice, and E appears twice.
+
+129
+00:11:27,368 --> 00:11:30,400
+Start with five factorial, one hundred twenty.
+
+130
+00:11:30,400 --> 00:11:35,427
+Divide by two factorial for the Ls, and another two factorial for
+
+131
+00:11:35,427 --> 00:11:36,465
+the Es.
+
+132
+00:11:36,465 --> 00:11:38,300
+The answer is thirty.
+
+133
+00:12:00,500 --> 00:12:04,317
+Treat A and B as a single block.
+
+134
+00:12:04,317 --> 00:12:09,021
+Now arrange four objects, which is four factorial, or twenty-four
+
+135
+00:12:09,021 --> 00:12:09,731
+ways.
+
+136
+00:12:09,731 --> 00:12:13,548
+A and B can switch inside the block.
+
+137
+00:12:13,548 --> 00:12:15,146
+Multiply by two.
+
+138
+00:12:15,146 --> 00:12:16,300
+That's forty-eight.
+
+139
+00:12:38,500 --> 00:12:40,828
+This is a subtraction puzzle.
+
+140
+00:12:40,828 --> 00:12:44,404
+Five factorial gives one hundred twenty total lineups.
+
+141
+00:12:44,404 --> 00:12:47,980
+We know forty-eight have A and B together.
+
+142
+00:12:47,980 --> 00:12:50,724
+Subtract forty-eight from one hundred twenty.
+
+143
+00:12:50,724 --> 00:12:54,300
+That leaves seventy-two lineups where they are apart.
+
+144
+00:12:56,500 --> 00:12:58,249
+Great work, math detective!
+
+145
+00:12:58,249 --> 00:13:01,520
+Remember: arrangements care about order, combinations do not.
+
+146
+00:13:01,520 --> 00:13:05,931
+Keep practicing, and when you're stuck, draw the choices one step
+
+147
+00:13:05,931 --> 00:13:07,300
+at a time.
+
