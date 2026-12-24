@@ -1,0 +1,132 @@
+{
+  "welcome": {
+    "path": "audio/welcome.wav",
+    "script": "Welcome, math detective! Today we're learning to count possibilities without listing every single one. We'll start with outfits, then arrange letters, choose teams, and crack a number code. By the end you'll know the most important question: does order matter?",
+    "duration": 20
+  },
+  "count": {
+    "path": "audio/count.wav",
+    "script": "Imagine two shirts and three pairs of pants. Pick the red shirt. It can go with any of the three pants. The blue shirt also has three choices. That's three plus three, or two times three, which is six. When choices happen in steps, multiply the number of choices at each step.",
+    "duration": 25
+  },
+  "perm": {
+    "path": "audio/perm.wav",
+    "script": "Here are three different letter tiles: A, B, and C. How many ways can we line them up? There are three choices for the first spot. Once we use one tile, there are two choices for the second, and only one left for the third. Three times two times one equals six. These arrangements are permutations.",
+    "duration": 24
+  },
+  "fact": {
+    "path": "audio/fact.wav",
+    "script": "What if we have four different friends in a line? Four choices for the first spot, then three, then two, then one. Multiply them and you get twenty-four. Four factorial is a short way of writing four times three times two times one. The exclamation point means factorial.",
+    "duration": 22
+  },
+  "partial": {
+    "path": "audio/partial.wav",
+    "script": "Now suppose five runners compete for gold and silver. Gold has five choices, but silver has just four because one runner has already won gold. Five times four is twenty. We stopped after two places, because we only wanted two winners. Switching gold and silver changes the result.",
+    "duration": 23
+  },
+  "combo": {
+    "path": "audio/combo.wav",
+    "script": "Imagine choosing two different ice cream flavors from vanilla, strawberry, and chocolate. Vanilla with strawberry is the same pair as strawberry with vanilla. The order does not matter. So instead of six ordered pairs, there are just three different flavor pairs. This is a combination: choosing, not arranging.",
+    "duration": 24
+  },
+  "divide": {
+    "path": "audio/divide.wav",
+    "script": "Let's choose two friends from five to join a team. If we count in order, we get five times four, or twenty. But each team appears twice: Mia and Leo, and Leo and Mia, are the same team. Divide by two factorial. Twenty divided by two is ten different teams.",
+    "duration": 25
+  },
+  "repeat": {
+    "path": "audio/repeat.wav",
+    "script": "What about a three-digit code using one, two, and three, where repeating a digit is allowed? Every position still has three choices. We multiply three times three times three, giving twenty-seven codes. But if repeats are not allowed, the choices shrink to three, then two, then one.",
+    "duration": 24
+  },
+  "identical": {
+    "path": "audio/identical.wav",
+    "script": "Sometimes the objects themselves match. Imagine rearranging the letters in M O M. If the two M tiles were different, there would be six arrangements. But swapping the M tiles doesn't make a new word. Each unique arrangement was counted twice. Six divided by two factorial leaves three.",
+    "duration": 24
+  },
+  "together": {
+    "path": "audio/together.wav",
+    "script": "Here's a challenge: four friends line up, but A and B must stand together. Pretend A and B are one big block. Now we have three things to arrange: the block, C, and D. Three factorial is six. Inside the block, A and B can swap, so six times two equals twelve.",
+    "duration": 25
+  },
+  "recap": {
+    "path": "audio/recap.wav",
+    "script": "Before you solve a counting problem, ask: Am I arranging or choosing? Does swapping the order make a new result? Can I reuse an item? Are any items identical? Is there a special rule? These questions tell you how to count. Now grab a pencil and try the challenge.",
+    "duration": 21
+  },
+  "finish": {
+    "path": "audio/finish.wav",
+    "script": "Great work, math detective! Remember: arrangements care about order, combinations do not. Keep practicing, and when you're stuck, draw the choices one step at a time.",
+    "duration": 12
+  },
+  "choose3": {
+    "path": "audio/choose3.wav",
+    "script": "Choosing three instead of two works the same way. Five times four times three gives sixty ordered picks. Each team of three can be arranged six ways. Divide sixty by three factorial, and we get ten teams.",
+    "duration": 17
+  },
+  "formula": {
+    "path": "audio/formula.wav",
+    "script": "These are optional shortcuts for later. N means the total number of items. R means how many we pick. The permutation formula counts arrangements, while the combination formula divides away the repeated orders.",
+    "duration": 16
+  },
+  "not_together": {
+    "path": "audio/not_together.wav",
+    "script": "What if A and B must not stand together? There are twenty-four lineups in all. We just found twelve where they are together. Subtract those twelve from the total. That leaves twelve lineups where they're apart.",
+    "duration": 17
+  },
+  "practice": {
+    "path": "audio/practice.wav",
+    "script": "It's your turn! There are ten problems, from warm-ups to challenging contest-style puzzles. You have twenty seconds for each before the solution appears. Pause whenever you need more time, and try each question before checking.",
+    "duration": 16
+  },
+  "answer1": {
+    "path": "audio/answer1.wav",
+    "script": "There are four pants choices for each of the three shirts. Multiply three by four. That gives twelve different outfits. Great start! This is the basic multiplication rule.",
+    "duration": 16
+  },
+  "answer2": {
+    "path": "audio/answer2.wav",
+    "script": "These books are different, and order matters. Four choices for the first book, three for the second, two for the third, and one for the last. Four factorial equals twenty-four.",
+    "duration": 16
+  },
+  "answer3": {
+    "path": "audio/answer3.wav",
+    "script": "There are six choices for gold, five remaining choices for silver, and four for bronze. Multiply six times five times four. The answer is one hundred twenty different medal orders.",
+    "duration": 16
+  },
+  "answer4": {
+    "path": "audio/answer4.wav",
+    "script": "Choose a topping in five ways, and a second in four ways. That's twenty ordered pairs. But each pair was counted twice, so divide by two. There are ten different topping pairs.",
+    "duration": 16
+  },
+  "answer5": {
+    "path": "audio/answer5.wav",
+    "script": "Six times five times four gives one hundred twenty ordered picks. Each group of three can be arranged in three factorial, or six ways. Divide one hundred twenty by six. That's twenty unique teams.",
+    "duration": 17
+  },
+  "answer6": {
+    "path": "audio/answer6.wav",
+    "script": "Repeating is allowed, so each code position has four choices. Four times four equals sixteen. Remember, a code can start with zero. Zero zero is a valid code here.",
+    "duration": 16
+  },
+  "answer7": {
+    "path": "audio/answer7.wav",
+    "script": "This time, no repeats are allowed. We have four choices for the first digit, three for the second, and two for the third. Four times three times two equals twenty-four.",
+    "duration": 16
+  },
+  "answer8": {
+    "path": "audio/answer8.wav",
+    "script": "Level has five letters. L appears twice, and E appears twice. Start with five factorial, one hundred twenty. Divide by two factorial for the Ls, and another two factorial for the Es. The answer is thirty.",
+    "duration": 17
+  },
+  "answer9": {
+    "path": "audio/answer9.wav",
+    "script": "Treat A and B as a single block. Now arrange four objects, which is four factorial, or twenty-four ways. A and B can switch inside the block. Multiply by two. That's forty-eight.",
+    "duration": 17
+  },
+  "answer10": {
+    "path": "audio/answer10.wav",
+    "script": "This is a subtraction puzzle. Five factorial gives one hundred twenty total lineups. We know forty-eight have A and B together. Subtract forty-eight from one hundred twenty. That leaves seventy-two lineups where they are apart.",
+    "duration": 17
+  }
+}
