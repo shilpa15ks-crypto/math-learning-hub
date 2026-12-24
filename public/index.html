@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5ed">
+  <title>Math Learning Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Topic navigation">
+      <a class="brand" href="#home">
+        <span class="brand-symbol" aria-hidden="true"><span>+</span><span>×</span><span>÷</span><span>=</span></span>
+        <span><strong>Math Learning</strong><small>HUB</small></span>
+      </a>
+      <div class="sidebar-label">LEARN</div>
+      <nav id="navigation"></nav>
+      <div class="sidebar-footer">
+        <div class="small-orbit" aria-hidden="true">✦</div>
+        <span>Small steps.<br><strong>Big discoveries.</strong></span>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <button class="menu-btn" id="menu-btn" aria-label="Open topics" aria-expanded="false">☰</button>
+        <a class="crumb" href="#home">Math library</a>
+        <span class="top-divider">/</span>
+        <span id="breadcrumb">All topics</span>
+        <div class="top-spacer"></div>
+        <span class="local-label"><span></span> Your learning space</span>
+      </header>
+      <main id="main" tabindex="-1">
+        <div class="loading" role="status">Loading lessons…</div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
