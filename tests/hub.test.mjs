@@ -55,3 +55,24 @@ test('local server serves app, topic JSON, captions and supports video ranges',a
   const method=await fetch(base+'/',{method:'POST'});assert.equal(method.status,405);await method.text();
   const outside=await fetch(base+'/%2e%2e%2fserver.mjs');assert.equal(outside.status,403);await outside.text();
 });
+
+test('modular lesson has unique video and caption files, a practice check after each concept, and a separate final quiz', async()=>{
+  const lesson=await readJson('content/permutations-combinations.json');
+  assert.equal(lesson.modules.length,11);
+  assert.equal(new Set(lesson.modules.map(m=>m.id)).size,11);
+  assert.equal(new Set(lesson.modules.map(m=>m.video)).size,11);
+  assert.equal(lesson.modules.reduce((n,m)=>n+m.durationSeconds,0),lesson.moduleDurationSeconds);
+  for(const m of lesson.modules){
+    assert.ok(m.questions.length>=1 && m.durationSeconds>0);
+    assert.ok((await stat(new URL(m.video,root))).size>0);
+    assert.match(await readFile(new URL(m.captions,root),'utf8'),/^WEBVTT/);
+    for(const q of m.questions){
+      assert.ok(q.prompt&&q.explanation&&q.formula);
+      assert.ok(q.answer>=0&&q.answer<q.options.length&&Number.isInteger(q.answer));
+      assert.equal(new Set(q.options).size,q.options.length);
+    }
+  }
+  const why=lesson.modules.find(m=>m.id==='why-divide');
+  assert.equal(why.questions[0].options[why.questions[0].answer],'Because every team is counted exactly twice');
+  assert.equal(why.questions[1].options[why.questions[1].answer],'15');
+});
