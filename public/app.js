@@ -21,7 +21,7 @@ function readStorage() {
 function getProgress(id) {
   const all = readStorage();
   const value = all[id] || {};
-  return {position: Number(value.position) || 0, furthest: Number(value.furthest) || 0,
+  return {...value,position: Number(value.position) || 0, furthest: Number(value.furthest) || 0,
     quiz:{index: 0, answers: [], finished: false, ...value.quiz}};
 }
 function updateProgress(id, update) {
@@ -61,15 +61,15 @@ function home() {
   main.innerHTML = `<section class="welcome"><div class="welcome-content"><div class="kicker" style="color:#b9dfd1">YOUR MATH LIBRARY</div><h1>Make math click.</h1><p>Watch visual lessons, discover the logic behind the rules, and test what you know — at your own pace.</p></div><div class="hero-diagram" aria-hidden="true"><span>A</span><span>B</span><span>C</span></div></section>
     <div class="section-title"><h2>Explore topics</h2><span>${topics.length} ${topics.length === 1?'topic':'topics'}</span></div>
     <div class="topic-grid">${topics.map(t=>{
-      const p=getProgress(t.id), hasProgress=p.position>1 || p.quiz.answers.length>0;
-      const complete=p.quiz.finished;
+      const p=getProgress(t.id), hasProgress=!!p.activeModule || p.position>1 || p.quiz.answers.length>0;
+      const complete=p.quiz.finished || (t.moduleCount && p.moduleCompletedCount===t.moduleCount);
       return `<a class="topic-card" href="#lesson/${encodeURIComponent(t.id)}">
         <div class="topic-poster"><img src="${safeUrl(t.poster)}" alt="Preview of ${escapeHtml(t.title)}"><span class="play-mark" aria-hidden="true">▶</span></div>
         <div class="topic-card-body">
           <div class="tag-row"><span class="tag green">${escapeHtml(t.category)}</span><span class="tag">${escapeHtml(t.duration)}</span></div>
           <h3>${escapeHtml(t.title)}</h3><p class="description">${escapeHtml(t.description)}</p>
           <div class="tag-row"><span class="tag orange">${escapeHtml(t.grade)}</span></div>
-          ${hasProgress?`<div class="topic-progress"><span>${complete?'Practice completed':p.quiz.answers.length?'Practice in progress':'Video in progress'}</span>${p.position>1?`<span>Video: ${fmt(p.position)}</span>`:''}</div>`:''}
+          ${hasProgress?`<div class="topic-progress"><span>${t.moduleCount&&p.activeModule?((p.moduleCompletedCount||0)+' of '+t.moduleCount+' concepts complete'):complete?'Practice completed':p.quiz.answers.length?'Practice in progress':'Video in progress'}</span>${!t.moduleCount&&p.position>1?`<span>Video: ${fmt(p.position)}</span>`:''}</div>`:''}
           <div class="topic-cta"><span>${hasProgress?'Continue learning':'Start lesson'}</span><span aria-hidden="true">→</span></div>
         </div></a>`;
     }).join('')}</div>`;
@@ -82,18 +82,102 @@ async function lesson(topic, view, version) {
   document.title = data.title + ' | Math Learning Hub';
   renderNav(topic.id);
   const tabs = [
-    {id:'watch',title:'Watch lesson'},
+    {id:'watch',title:data.modules?.length?'Concept videos':'Watch lesson'},
     {id:'concepts',title:'Key concepts'},
     {id:'practice',title:'Practice quiz'}
   ];
-  main.innerHTML = `<div class="lesson-heading"><div><div class="kicker">${escapeHtml(data.eyebrow)}</div><h1>${escapeHtml(data.title)}</h1><p>${escapeHtml(data.description)}</p><div class="tag-row meta"><span class="tag green">${escapeHtml(data.level)}</span><span class="tag">${escapeHtml(data.duration)} video</span><span class="tag">${data.questions.length} practice questions</span></div></div></div>
+  main.innerHTML = `<div class="lesson-heading"><div><div class="kicker">${escapeHtml(data.eyebrow)}</div><h1>${escapeHtml(data.title)}</h1><p>${escapeHtml(data.description)}</p><div class="tag-row meta"><span class="tag green">${escapeHtml(data.level)}</span><span class="tag">${data.modules?.length?data.modules.length+' short videos':escapeHtml(data.duration)+' video'}</span><span class="tag">${data.modules?.length?data.modules.reduce((n,m)=>n+m.questions.length,0)+' concept questions':data.questions.length+' practice questions'}</span></div></div></div>
     <nav class="tabs" aria-label="Lesson sections">${tabs.map(t=>`<a href="#lesson/${encodeURIComponent(topic.id)}/${t.id}" class="tab ${view===t.id?'selected':''}" ${view===t.id?'aria-current="page"':''}>${t.title}</a>`).join('')}</nav>
     <section id="lesson-content"></section>`;
   const content = main.querySelector('#lesson-content');
   if (view==='practice') renderQuiz(data,content);
   else if (view==='concepts') renderConcepts(data,content);
+  else if(data.modules?.length) renderModules(data,content);
   else renderWatch(data,content);
 }
+function renderModules(data, root) {
+  const modules=data.modules, id=data.id;
+  const key=m=>id+'/module/'+m.id;
+  const completed=m=>m.questions.every((_,i)=>!!getProgress(key(m)).quiz.answers[i]);
+  let index=Math.max(0,modules.findIndex(m=>m.id===getProgress(id).activeModule));
+  function updateList() {
+    const count=modules.filter(completed).length;
+    updateProgress(id,{moduleCompletedCount:count});
+    root.querySelector('#module-count').textContent=count+' / '+modules.length+' complete';
+    root.querySelector('#course-fill').style.width=percent(count,modules.length)+'%';
+    root.querySelectorAll('[data-module]').forEach((b,i)=>{
+      b.querySelector('.module-status').textContent=completed(modules[i])?'✓':i===index?'▶':'○';
+      b.classList.toggle('done',completed(modules[i]));
+      b.setAttribute('aria-label',modules[i].title+(completed(modules[i])?', questions complete':''));
+    });
+  }
+  function select(i, focus=false) {
+    if(i<0||i>=modules.length)return;
+    positionSaver?.(); positionSaver=null;
+    index=i;
+    const m=modules[i], k=key(m), p=getProgress(k);
+    updateProgress(id,{activeModule:m.id});
+    let state=normalizeQuiz(p.quiz,m.questions);
+    let selected=state.answers[state.index]?.selected??null;
+    let open=!!(p.videoDone||p.questionOpen||state.answers.some(Boolean));
+    root.innerHTML=`<div class="lesson-grid module-grid">
+      <div class="module-main">
+        <section class="card player-card"><div class="module-heading"><div class="quiz-top"><span>Concept ${i+1} of ${modules.length}</span><span class="tag green">${fmt(m.durationSeconds)} video</span></div><h2 id="module-title" tabindex="-1">${escapeHtml(m.title)}</h2><p>${escapeHtml(m.description)}</p></div>
+        <div class="video-wrap"><video controls playsinline preload="auto" aria-label="${escapeHtml(m.title)} video"><source src="${safeUrl(m.video)}" type="video/mp4"><track kind="captions" label="${escapeHtml(m.captionLabel||'English')}" srclang="en" src="${safeUrl(m.captions)}"> <a href="${safeUrl(m.video)}">Open the video</a></video></div>
+        <div class="player-info module-controls"><p>Watch the video, then try the question just below.</p><button class="btn secondary" id="try-question">Try the question ↓</button></div></section>
+        <section id="concept-question" class="card module-question" aria-live="polite"></section>
+      </div>
+      <aside class="card chapter-card module-list"><div class="chapter-head"><h3>Concept videos</h3><span id="module-count"></span></div><div class="progress-track course-progress"><div id="course-fill" class="progress-fill"></div></div><div class="chapter-list">${modules.map((item,j)=>`<button class="chapter-btn module-btn ${j===i?'active':''}" data-module="${j}" ${j===i?'aria-current="step"':''}><span class="module-number">${j+1}</span><span class="chapter-name">${escapeHtml(item.title)}<small>${fmt(item.durationSeconds)} · ${item.questions.length} ${item.questions.length===1?'question':'questions'}</small></span><span class="module-status" aria-hidden="true"></span></button>`).join('')}</div><button class="btn ghost full-review" id="full-review">Final practice quiz →</button></aside>
+    </div>`;
+    const video=root.querySelector('video'), panel=root.querySelector('#concept-question');
+    function drawQuestion(shouldFocus=false) {
+      panel.hidden=!open;
+      if(!open)return;
+      const q=m.questions[state.index], result=state.answers[state.index], checked=!!result;
+      panel.innerHTML=`<div class="quiz-top"><span class="tag green">Try it yourself</span><span>Question ${state.index+1} of ${m.questions.length}</span></div>
+      <h2 class="question" id="module-question-title" tabindex="-1">${escapeHtml(q.prompt)}</h2>
+      <div class="option-grid" role="group" aria-labelledby="module-question-title">${q.options.map((o,j)=>`<button class="option ${checked?(j===q.answer?'correct':j===result.selected?'incorrect':''):selected===j?'selected':''}" data-option="${j}" aria-pressed="${(checked?result.selected:selected)===j}" ${checked?'disabled':''}><span class="option-letter">${'ABCD'[j]||j+1}</span><span>${escapeHtml(o)}</span></button>`).join('')}</div>
+      ${checked?`<div class="feedback ${result.correct?'':'wrong'}" role="status"><h3>${result.correct?'Exactly right!':'Let’s work it out.'}</h3><p>${escapeHtml(q.explanation)}</p><div class="formula">${escapeHtml(q.formula)}</div></div>`:''}
+      <div class="quiz-actions">${state.index>0?'<button class="btn ghost" id="module-prev-q">← Previous question</button>':'<span></span>'}
+      ${checked?`<button class="btn" id="module-next">${state.index<m.questions.length-1?'Next question →':i<modules.length-1?'Next concept →':'Final practice quiz →'}</button>`:`<button class="btn" id="module-check" ${selected===null?'disabled':''}>Check answer</button>`}</div>`;
+      panel.querySelectorAll('[data-option]').forEach(b=>b.addEventListener('click',()=>{selected=Number(b.dataset.option);drawQuestion();panel.querySelector('[data-option="'+selected+'"]')?.focus();}));
+      panel.querySelector('#module-check')?.addEventListener('click',()=>{
+        if(selected===null)return;
+        state=recordAnswer(state,selected,m.questions);
+        if(m.questions.every((_,j)=>!!state.answers[j]))state={...state,finished:true};
+        updateProgress(k,{quiz:state,questionOpen:true});updateList();drawQuestion();panel.querySelector('#module-next')?.focus();
+      });
+      panel.querySelector('#module-next')?.addEventListener('click',()=>{
+        if(state.index<m.questions.length-1){state=advanceQuiz(state,m.questions);selected=state.answers[state.index]?.selected??null;updateProgress(k,{quiz:state});drawQuestion(true);}
+        else if(i<modules.length-1)select(i+1,true);
+        else go('#lesson/'+encodeURIComponent(id)+'/practice');
+      });
+      panel.querySelector('#module-prev-q')?.addEventListener('click',()=>{state=previousQuestion(state);selected=state.answers[state.index]?.selected??null;updateProgress(k,{quiz:state});drawQuestion(true);});
+      if(shouldFocus){panel.scrollIntoView({block:'nearest',behavior:'smooth'});panel.querySelector('#module-question-title')?.focus({preventScroll:true});}
+    }
+    let lastSave=0;
+    function sync(force=false){
+      if(!video.readyState)return;
+      const time=video.currentTime||0;
+      if(force||Date.now()-lastSave>2000){const old=getProgress(k);updateProgress(k,{position:time,furthest:Math.max(old.furthest,time)});lastSave=Date.now();}
+    }
+    function showQuestion(){
+      open=true;updateProgress(k,{questionOpen:true});drawQuestion(true);
+    }
+    video.addEventListener('loadedmetadata',()=>{if(p.position>1&&p.position<video.duration-1)video.currentTime=p.position;});
+    video.addEventListener('timeupdate',()=>sync());
+    video.addEventListener('pause',()=>sync(true));
+    video.addEventListener('ended',()=>{sync(true);updateProgress(k,{videoDone:true});showQuestion();});
+    positionSaver=()=>{sync(true);video.pause();};
+    root.querySelector('#try-question').addEventListener('click',()=>{video.pause();showQuestion();});
+    root.querySelectorAll('[data-module]').forEach(b=>b.addEventListener('click',()=>select(Number(b.dataset.module),true)));
+    root.querySelector('#full-review').addEventListener('click',()=>go('#lesson/'+encodeURIComponent(id)+'/practice'));
+    updateList();drawQuestion();
+    if(focus){root.querySelector('#module-title').scrollIntoView({block:'nearest',behavior:'smooth'});root.querySelector('#module-title').focus({preventScroll:true});}
+  }
+  select(index);
+}
+
 function renderWatch(data, root) {
   const p=getProgress(data.id);
   root.innerHTML = `<div class="lesson-grid">
