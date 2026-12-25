@@ -5,8 +5,9 @@
     "description": "Discover how to count choices, arrange objects, and choose groups — from simple examples to competition-style puzzles.",
     "category": "Counting & probability",
     "grade": "Grades 5–8",
-    "duration": "13 min",
+    "duration": "11 videos",
     "lessonFile": "content/permutations-combinations.json",
-    "poster": "media/permutations-poster.png"
+    "poster": "media/permutations-poster.png",
+    "moduleCount": 11
   }
 ]

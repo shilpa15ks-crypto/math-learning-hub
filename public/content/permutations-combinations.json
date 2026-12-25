@@ -93,6 +93,11 @@
       "example": "AB and BA are the same team."
     },
     {
+      "title": "Why divide to remove duplicates?",
+      "text": "When every unique group is counted the same number of times, divide by that number. Subtracting also works only if you know the total extra copies, NOT just how many copies each group has.",
+      "example": "AB/BA | AC/CA | BC/CB → 6 ÷ 2 = 3 (or 6 − 3 = 3)"
+    },
+    {
       "title": "Factorial",
       "text": "Multiply a positive whole number by every smaller positive whole number.",
       "example": "4! = 4 × 3 × 2 × 1 = 24"
@@ -230,5 +235,293 @@
       "formula": "120 − 48 = 72"
     }
   ],
-  "captions": "media/permutations-combinations.vtt"
+  "captions": "media/permutations-combinations.vtt",
+  "modules": [
+    {
+      "id": "multiplication",
+      "title": "The multiplication principle",
+      "durationSeconds": 52,
+      "description": "Discover how choices multiply across steps.",
+      "video": "media/concept-multiplication.mp4",
+      "captions": "media/concept-multiplication.vtt",
+      "questions": [
+        {
+          "prompt": "A snack shop has 2 drinks and 5 snacks. How many different drink-and-snack pairs can you make?",
+          "options": [
+            "7",
+            "10",
+            "25",
+            "5"
+          ],
+          "answer": 1,
+          "explanation": "Each drink goes with all five snacks. Multiply the two independent choices.",
+          "formula": "2 × 5 = 10",
+          "level": "Warm-up"
+        }
+      ]
+    },
+    {
+      "id": "permutations",
+      "title": "Permutations: order matters",
+      "durationSeconds": 32,
+      "description": "Arrange distinct objects in different orders.",
+      "video": "media/concept-permutations.mp4",
+      "captions": "media/concept-permutations.vtt",
+      "questions": [
+        {
+          "prompt": "How many ways can you arrange the letters D, E, and F in a row?",
+          "options": [
+            "3",
+            "6",
+            "9",
+            "12"
+          ],
+          "answer": 1,
+          "explanation": "Choose one of three letters first, then one of two, then the remaining letter.",
+          "formula": "3 × 2 × 1 = 6",
+          "level": "Warm-up"
+        }
+      ]
+    },
+    {
+      "id": "factorials",
+      "title": "Factorials",
+      "durationSeconds": 29,
+      "description": "Learn the shortcut for multiplying consecutive whole numbers.",
+      "video": "media/concept-factorials.mp4",
+      "captions": "media/concept-factorials.vtt",
+      "questions": [
+        {
+          "level": "Warm-up",
+          "prompt": "What is 5 factorial (5!)?",
+          "options": [
+            "20",
+            "25",
+            "60",
+            "120"
+          ],
+          "answer": 3,
+          "explanation": "Multiply 5 by each smaller positive whole number, all the way down to 1.",
+          "formula": "5 × 4 × 3 × 2 × 1 = 120"
+        }
+      ],
+      "captionLabel": "English (study captions)"
+    },
+    {
+      "id": "partial-permutations",
+      "title": "Arrange only some items",
+      "durationSeconds": 31,
+      "description": "Fill just a few positions without repeating items.",
+      "video": "media/concept-partial-permutations.mp4",
+      "captions": "media/concept-partial-permutations.vtt",
+      "questions": [
+        {
+          "prompt": "Four students compete for president and vice president. How many ways can the two different roles be filled?",
+          "options": [
+            "6",
+            "8",
+            "12",
+            "16"
+          ],
+          "answer": 2,
+          "explanation": "Choose the president from four students and vice president from the three remaining students. Switching the roles matters.",
+          "formula": "4 × 3 = 12",
+          "level": "Warm-up"
+        }
+      ]
+    },
+    {
+      "id": "combinations",
+      "title": "Combinations: choose a group",
+      "durationSeconds": 32,
+      "description": "See why AB and BA represent the same selection.",
+      "video": "media/concept-combinations.mp4",
+      "captions": "media/concept-combinations.vtt",
+      "questions": [
+        {
+          "level": "Warm-up",
+          "prompt": "You can choose two fruits from an apple, a banana, and a cherry. How many different pairs are there?",
+          "options": [
+            "2",
+            "3",
+            "6",
+            "9"
+          ],
+          "answer": 1,
+          "explanation": "The pairs are apple–banana, apple–cherry, and banana–cherry. Picking banana first does not make a new pair.",
+          "formula": "AB, AC, BC = 3 pairs"
+        }
+      ],
+      "captionLabel": "English (study captions)"
+    },
+    {
+      "id": "why-divide",
+      "title": "Why do we divide?",
+      "durationSeconds": 63,
+      "description": "Count groups of equal size to remove duplicate arrangements.",
+      "video": "media/concept-why-divide.mp4",
+      "captions": "media/concept-why-divide.vtt",
+      "questions": [
+        {
+          "level": "Warm-up",
+          "prompt": "AB, BA, AC, CA, BC, CB are six ordered picks. Why divide by 2 to count the teams?",
+          "options": [
+            "Because there are 2 duplicates total",
+            "Because every team is counted exactly twice",
+            "Because 2 is the number of teams",
+            "Because order matters"
+          ],
+          "answer": 1,
+          "explanation": "Each of the three teams has two copies. Crossing out one copy per team removes THREE duplicates, not two. Dividing by 2 counts each group of two once.",
+          "formula": "6 ÷ 2 = 3 (also 6 − 3 = 3)"
+        },
+        {
+          "prompt": "Six friends form teams of exactly two. You count 30 ordered picks. How many unique teams are there?",
+          "options": [
+            "28",
+            "15",
+            "30",
+            "6"
+          ],
+          "answer": 1,
+          "explanation": "Each unique team appears in two orders. Divide all 30 ordered picks by 2; subtracting 2 would not remove all the duplicates.",
+          "formula": "30 ÷ 2 = 15",
+          "level": "Level up"
+        }
+      ],
+      "captionLabel": "English (study captions)"
+    },
+    {
+      "id": "choose-three",
+      "title": "Choose three & the shortcut",
+      "durationSeconds": 35,
+      "description": "Count all ordered picks, then divide by the number of orders per group.",
+      "video": "media/concept-choose-three.mp4",
+      "captions": "media/concept-choose-three.vtt",
+      "questions": [
+        {
+          "prompt": "Choose 3 books from 5 different books to take on a trip. How many groups can you choose?",
+          "options": [
+            "60",
+            "10",
+            "20",
+            "15"
+          ],
+          "answer": 1,
+          "explanation": "5 × 4 × 3 = 60 ordered picks. Each group of three can be put in 3 × 2 × 1 = 6 orders; divide by 6.",
+          "formula": "60 ÷ 6 = 10",
+          "level": "Level up"
+        }
+      ],
+      "captionLabel": "English (study captions)"
+    },
+    {
+      "id": "repetition",
+      "title": "Repetition allowed or not",
+      "durationSeconds": 32,
+      "description": "Compare choices when items can and cannot repeat.",
+      "video": "media/concept-repetition.mp4",
+      "captions": "media/concept-repetition.vtt",
+      "questions": [
+        {
+          "prompt": "How many two-letter codes can you make from A, B, C if letters may repeat?",
+          "options": [
+            "6",
+            "9",
+            "3",
+            "12"
+          ],
+          "answer": 1,
+          "explanation": "Both positions have three options, even if the first letter is used again.",
+          "formula": "3 × 3 = 9",
+          "level": "Level up"
+        },
+        {
+          "prompt": "Now use A, B, C for a two-letter code WITHOUT repeating letters. How many codes?",
+          "options": [
+            "9",
+            "3",
+            "6",
+            "4"
+          ],
+          "answer": 2,
+          "explanation": "There are three choices for the first letter and two choices left for the second.",
+          "formula": "3 × 2 = 6",
+          "level": "Level up"
+        }
+      ]
+    },
+    {
+      "id": "identical",
+      "title": "Identical objects",
+      "durationSeconds": 32,
+      "description": "Remove duplicate arrangements of identical letters.",
+      "video": "media/concept-identical.mp4",
+      "captions": "media/concept-identical.vtt",
+      "questions": [
+        {
+          "prompt": "How many distinct arrangements of the letters A, A, B, C can you make?",
+          "options": [
+            "24",
+            "12",
+            "6",
+            "8"
+          ],
+          "answer": 1,
+          "explanation": "Imagine both As are distinct: there are 24 orders. Each unique order appears twice because the As are identical.",
+          "formula": "4! ÷ 2! = 12",
+          "level": "Challenge"
+        }
+      ],
+      "captionLabel": "English (study captions)"
+    },
+    {
+      "id": "together",
+      "title": "Keep two items together",
+      "durationSeconds": 33,
+      "description": "Treat two friends as a single block.",
+      "video": "media/concept-together.mp4",
+      "captions": "media/concept-together.vtt",
+      "questions": [
+        {
+          "prompt": "Six friends line up. Jess and Sam must stand next to each other. How many lineups?",
+          "options": [
+            "120",
+            "720",
+            "240",
+            "48"
+          ],
+          "answer": 2,
+          "explanation": "Treat Jess and Sam as a single block. There are five objects to arrange, giving 120 orders. Inside the block, they can switch places.",
+          "formula": "5! × 2 = 240",
+          "level": "Challenge"
+        }
+      ],
+      "captionLabel": "English (study captions)"
+    },
+    {
+      "id": "apart",
+      "title": "Keep two items apart",
+      "durationSeconds": 18,
+      "description": "Subtract the arrangements where the two are together.",
+      "video": "media/concept-apart.mp4",
+      "captions": "media/concept-apart.vtt",
+      "questions": [
+        {
+          "prompt": "Four friends line up. A and B must not stand next to one another. How many lineups?",
+          "options": [
+            "24",
+            "12",
+            "6",
+            "10"
+          ],
+          "answer": 1,
+          "explanation": "There are 24 total lineups and 12 where A and B are together. Subtract the together arrangements.",
+          "formula": "24 − 12 = 12",
+          "level": "Challenge"
+        }
+      ]
+    }
+  ],
+  "moduleDurationSeconds": 389
 }
