@@ -2,7 +2,7 @@
 
 An expandable, local-first learning library for visual math lessons, designed for learners in grades 5–8.
 
-The first topic, **Permutations & combinations**, contains a 13-minute narrated visual lesson with chapters and English captions, a key-concepts review, and 10 interactive practice questions with worked explanations.
+The first topic, **Permutations & combinations**, contains 11 short, separately playable concept videos, each followed by interactive practice with worked explanations, a key-concepts review, and a separate 10-question final quiz. The revised lesson includes a visual explanation of why dividing removes duplicates. Progress is saved per concept.
 
 ## Run on your computer
 
@@ -35,7 +35,7 @@ math-learning-hub/
 ├── public/
 │   ├── index.html         # Reusable learning interface
 │   ├── styles.css
-│   ├── app.js             # Topic routing, chapters, practice and saved progress
+│   ├── app.js             # Topic routing, concept videos, practice and saved progress
 │   ├── quiz-state.js      # Testable practice-state logic
 │   ├── fonts/             # Bundled fonts and licenses
 │   ├── content/
@@ -55,11 +55,15 @@ math-learning-hub/
 1. Choose a unique slug, such as `clock-angles`.
 2. Add the new MP4, poster image, and optional WebVTT captions under `public/media/`.
 3. Copy `public/content/permutations-combinations.json` to `public/content/clock-angles.json`.
-4. Edit the new lesson JSON: title, description, duration in seconds, media paths, chapter times (seconds from the start), learning objectives, key ideas, and practice questions. Each question's `answer` is the zero-based index of its correct option.
+4. Edit the new lesson JSON: title, description, learning objectives, key ideas, and final practice questions. For the preferred modular format, add a `modules` array with a stable `id`, title, description, video path, captions path, durationSeconds and one or more questions for each concept. Each question's `answer` is the zero-based index of its correct option. The legacy single-video fields still work for older topics.
 5. Add a matching record to the array in `public/content/topics.json`. Use the same unique `id` in both JSON files and set `lessonFile` to the new lesson's path.
 6. Refresh the browser. The topic will appear automatically in the library and sidebar, and the same lesson/player/quiz layout will work for it.
 
 No new HTML pages or JavaScript routes are necessary for future topics.
+
+## Update an existing local copy
+
+Stop the server with Ctrl+C, then in the cloned repository run `git pull` and `npm start`. Refresh http://localhost:3000.
 
 ## Verification
 
