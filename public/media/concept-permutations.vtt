@@ -1,0 +1,29 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:04.515
+Here are three different letter tiles: A, B, and C.
+
+2
+00:00:04.515 --> 00:00:07.772
+How many ways can we line them up?
+
+3
+00:00:07.772 --> 00:00:11.029
+There are three choices for the first spot.
+
+4
+00:00:11.029 --> 00:00:16.180
+Once we use one tile, there are two choices for the second, and
+
+5
+00:00:16.180 --> 00:00:18.679
+only one left for the third.
+
+6
+00:00:18.679 --> 00:00:21.558
+Three times two times one equals six.
+
+7
+00:00:21.558 --> 00:00:23.300
+These arrangements are permutations.

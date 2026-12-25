@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:06.000
+Imagine arranging the letters M O M.
+
+2
+00:00:06.000 --> 00:00:12.000
+If the M tiles were different, there would be six arrangements.
+
+3
+00:00:12.000 --> 00:00:18.000
+Swapping the identical M tiles makes no new word.
+
+4
+00:00:18.000 --> 00:00:23.800
+Each arrangement was counted twice. 6 ÷ 2 = 3.

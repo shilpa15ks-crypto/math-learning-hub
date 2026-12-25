@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:05.000
+Count all six ordered picks: AB, BA, AC, CA, BC, CB.
+
+2
+00:00:05.000 --> 00:00:12.000
+AB and BA are the same team; so are AC and CA, and BC and CB.
+
+3
+00:00:12.000 --> 00:00:20.800
+Each distinct team appears exactly twice.
+
+4
+00:00:21.400 --> 00:00:27.000
+You can subtract one extra copy from each team.
+
+5
+00:00:27.000 --> 00:00:32.000
+There are THREE extra copies, so 6 − 3 = 3.
+
+6
+00:00:32.000 --> 00:00:37.000
+Subtracting 2 is wrong: two is copies per team, not extras in total.
+
+7
+00:00:37.000 --> 00:00:43.800
+6 ÷ 2 = 3 unique teams: count each group of two once.
+
+8
+00:00:44.500 --> 00:00:51.000
+With 5 students: 5 × 4 = 20 ordered picks.
+
+9
+00:00:51.000 --> 00:00:57.000
+Every team has two possible orders.
+
+10
+00:00:57.000 --> 00:01:02.800
+20 ÷ 2 = 10 unique teams.

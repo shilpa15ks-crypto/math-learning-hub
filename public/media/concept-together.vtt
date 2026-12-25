@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:05.000
+Four friends line up; A and B must stay together.
+
+2
+00:00:05.000 --> 00:00:12.000
+Treat A and B as one block. Arrange the block, C, and D.
+
+3
+00:00:12.000 --> 00:00:19.000
+3 × 2 × 1 = 6 arrangements.
+
+4
+00:00:19.000 --> 00:00:24.800
+A and B can swap inside their block. 6 × 2 = 12.

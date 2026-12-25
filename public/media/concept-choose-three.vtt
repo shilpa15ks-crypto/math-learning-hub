@@ -1,0 +1,33 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:05.000
+Choosing three: 5 × 4 × 3 = 60 ordered picks.
+
+2
+00:00:05.000 --> 00:00:11.000
+Every team of three can be ordered 6 different ways.
+
+3
+00:00:11.000 --> 00:00:16.800
+60 ÷ 6 = 10 teams.
+
+4
+00:00:18.500 --> 00:00:21.213
+These are optional shortcuts for later.
+
+5
+00:00:21.213 --> 00:00:24.338
+N means the total number of items.
+
+6
+00:00:24.338 --> 00:00:27.051
+R means how many we pick.
+
+7
+00:00:27.051 --> 00:00:30.176
+The permutation formula counts arrangements, while the
+
+8
+00:00:30.176 --> 00:00:33.300
+combination formula divides away the repeated orders.

@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:02.031
+Welcome, math detective!
+
+2
+00:00:02.031 --> 00:00:06.114
+Today we're learning to count possibilities without listing every
+
+3
+00:00:06.114 --> 00:00:07.220
+single one.
+
+4
+00:00:07.220 --> 00:00:11.729
+We'll start with outfits, then arrange letters, choose teams, and
+
+5
+00:00:11.729 --> 00:00:13.686
+crack a number code.
+
+6
+00:00:13.686 --> 00:00:18.619
+By the end you'll know the most important question: does order
+
+7
+00:00:18.619 --> 00:00:19.300
+matter?
+
+8
+00:00:20.500 --> 00:00:24.142
+Imagine two shirts and three pairs of pants.
+
+9
+00:00:24.142 --> 00:00:26.090
+Pick the red shirt.
+
+10
+00:00:26.090 --> 00:00:30.156
+It can go with any of the three pants.
+
+11
+00:00:30.156 --> 00:00:33.374
+The blue shirt also has three choices.
+
+12
+00:00:33.374 --> 00:00:38.286
+That's three plus three, or two times three, which is six.
+
+13
+00:00:38.286 --> 00:00:43.199
+When choices happen in steps, multiply the number of choices at
+
+14
+00:00:43.199 --> 00:00:44.300
+each step.

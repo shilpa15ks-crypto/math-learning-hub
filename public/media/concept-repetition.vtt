@@ -1,0 +1,29 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:05.666
+What about a three-digit code using one, two, and three, where
+
+2
+00:00:05.666 --> 00:00:08.159
+repeating a digit is allowed?
+
+3
+00:00:08.159 --> 00:00:11.098
+Every position still has three choices.
+
+4
+00:00:11.098 --> 00:00:15.373
+We multiply three times three times three, giving twenty-seven
+
+5
+00:00:15.373 --> 00:00:16.086
+codes.
+
+6
+00:00:16.086 --> 00:00:21.697
+But if repeats are not allowed, the choices shrink to three, then
+
+7
+00:00:21.697 --> 00:00:23.300
+two, then one.
